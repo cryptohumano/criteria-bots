@@ -1,0 +1,23 @@
+# n8n local para cola de aprobación Peranto Growth
+# Uso: docker compose -f docker-compose.n8n.yml up -d
+# UI: http://localhost:5678
+# Webhook de prueba: http://localhost:5678/webhook/peranto-approval
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - '5678:5678'
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=America/Mexico_City
+      - TZ=America/Mexico_City
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

@@ -1,0 +1,182 @@
+{
+  "region": "mx",
+  "description": "Starter pack — no necesitas contactos previos. Amplía con ADD_ALLIANCE_SOURCE o editando este JSON. RUN_MX_ALLIANCE_SCAN barre todas las entradas.",
+  "sources": [
+    {
+      "id": "anuies",
+      "name": "ANUIES",
+      "url": "https://www.anuies.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Asociación nacional de universidades."
+    },
+    {
+      "id": "conahcyt",
+      "name": "CONAHCYT",
+      "url": "https://www.conahcyt.mx/",
+      "sector": "investigacion",
+      "use_browser": true,
+      "notes": "Portal nacional investigación."
+    },
+    {
+      "id": "conahcyt_convocatorias",
+      "name": "CONAHCYT — archivo convocatorias (gob.mx)",
+      "url": "https://www.conahcyt.mx/convocatorias",
+      "sector": "investigacion",
+      "use_browser": true,
+      "notes": "Listado federal de convocatorias."
+    },
+    {
+      "id": "sep",
+      "name": "SEP",
+      "url": "https://www.gob.mx/sep",
+      "sector": "gobierno",
+      "use_browser": true,
+      "notes": "Educación federal."
+    },
+    {
+      "id": "snii",
+      "name": "SNI — Sistema Nacional de Investigadoras e Investigadores",
+      "url": "https://www.conahcyt.mx/index.php/el-conahcyt/sistema-nacional-de-investigadoras-e-investigadores",
+      "sector": "investigacion",
+      "use_browser": true,
+      "notes": "Ecosistema de investigadoras e investigadores."
+    },
+    {
+      "id": "unam_posgrado",
+      "name": "UNAM Posgrado",
+      "url": "https://www.posgrado.unam.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Oferta y coordinación posgrado UNAM."
+    },
+    {
+      "id": "unam_dgapa",
+      "name": "UNAM DGAPA — Apoyo a la investigación",
+      "url": "https://dgapa.unam.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Convocatorias apoyo investigación UNAM."
+    },
+    {
+      "id": "ipn",
+      "name": "IPN",
+      "url": "https://www.ipn.mx/investigacion/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Investigación IPN."
+    },
+    {
+      "id": "uam_investigacion",
+      "name": "UAM — Investigación",
+      "url": "https://investigacion.uam.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Portal investigación UAM (CDMX)."
+    },
+    {
+      "id": "uam",
+      "name": "UAM",
+      "url": "https://www.uam.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Universidad Autónoma Metropolitana."
+    },
+    {
+      "id": "colmex",
+      "name": "Colegio de México",
+      "url": "https://www.colmex.mx/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Ciencias sociales — alto encaje etnometodológico."
+    },
+    {
+      "id": "cide",
+      "name": "CIDE",
+      "url": "https://www.cide.edu/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Investigación social y políticas públicas."
+    },
+    {
+      "id": "itesm_investigacion",
+      "name": "Tec de Monterrey — Investigación",
+      "url": "https://tec.mx/es/investigacion",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Investigación Tec."
+    },
+    {
+      "id": "udg_investigacion",
+      "name": "Universidad de Guanajuato — Investigación y posgrado",
+      "url": "https://www.ugto.mx/investigacionyposgrado",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "DAIP y convocatorias."
+    },
+    {
+      "id": "chapingo_dgips",
+      "name": "Chapingo — DGIP convocatorias",
+      "url": "https://dgips.chapingo.mx/convocatorias/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Convocatorias investigación y posgrado."
+    },
+    {
+      "id": "uaeh_colpos",
+      "name": "UAEH — Colegio de Posgrado",
+      "url": "https://www.uaeh.edu.mx/colpos/",
+      "sector": "academia",
+      "use_browser": true,
+      "notes": "Convocatorias posgrado Hidalgo."
+    },
+    {
+      "id": "labcd",
+      "name": "LAB-CD (CDMX)",
+      "url": "https://labcd.mx/",
+      "sector": "civico",
+      "use_browser": true,
+      "notes": "Innovación cívica capitalina."
+    },
+    {
+      "id": "socialtic",
+      "name": "SocialTIC",
+      "url": "https://socialtic.org/",
+      "sector": "osc",
+      "use_browser": true,
+      "notes": "Tecnología y sociedad civil."
+    },
+    {
+      "id": "cemefi",
+      "name": "CEMEFI — directorio OSC",
+      "url": "https://www.cemefi.org/",
+      "sector": "osc",
+      "use_browser": true,
+      "notes": "Centro de evaluación y filantropía — directorio OSC."
+    },
+    {
+      "id": "datamx",
+      "name": "Codeando México / comunidad datos",
+      "url": "https://codeandomexico.org/",
+      "sector": "civico",
+      "use_browser": true,
+      "notes": "Comunidad tech cívica (verificar actividad)."
+    },
+    {
+      "id": "politicas_cdmx",
+      "name": "Evaluación políticas públicas CDMX",
+      "url": "https://www.evaluacionpoliticapublica.cdmx.gob.mx/",
+      "sector": "gobierno",
+      "use_browser": true,
+      "notes": "Gobierno CDMX — investigación aplicada."
+    },
+    {
+      "id": "fonden",
+      "name": "Fonden / convocatorias desarrollo (gob.mx)",
+      "url": "https://www.gob.mx/fonden",
+      "sector": "gobierno",
+      "use_browser": true,
+      "notes": "Programas federales (revisar vigencia)."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Ghost post published → notificar cola Eliza",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ghost-post-published",
+        "responseMode": "onReceived"
+      },
+      "name": "Webhook Ghost",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/agents/message",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": \"QUEUE_SOCIAL_PACK basado en el post Ghost: \" + $json.post.current.title + \" — \" + $json.post.current.url}"
+      },
+      "name": "Pedir pack social a Eliza",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300],
+      "notes": "Ajusta URL/payload al endpoint real de tu elizaos start. En Railway usa la URL pública del servicio."
+    }
+  ],
+  "connections": {
+    "Webhook Ghost": {
+      "main": [[{ "node": "Pedir pack social a Eliza", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

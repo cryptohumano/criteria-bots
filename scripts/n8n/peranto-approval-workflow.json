@@ -1,0 +1,96 @@
+{
+  "name": "Peranto Approval Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "peranto-approval",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "peranto-approval"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "pack_enqueued",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pack_enqueued"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "approved",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approved"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch",
+      "name": "Por evento",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "content": "=📦 Nuevo pack Peranto Growth\n\nTema: {{ $json.body.topic }}\nÍtems: {{ $json.body.items.length }}\n\nPendientes: {{ $json.body.links.pending }}"
+      },
+      "id": "note-pack",
+      "name": "Nota pack (conectar Slack/email)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [440, -120]
+    },
+    {
+      "parameters": {
+        "content": "=✅ Aprobado: {{ $json.body.item.type }}\n{{ $json.body.item.title }}\n\nSi es x_thread/ig/linkedin: publicar manualmente."
+      },
+      "id": "note-approved",
+      "name": "Nota aprobado (conectar Slack/email)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [440, 80]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Por evento", "type": "main", "index": 0 }]]
+    },
+    "Por evento": {
+      "main": [
+        [{ "node": "Nota pack (conectar Slack/email)", "type": "main", "index": 0 }],
+        [{ "node": "Nota aprobado (conectar Slack/email)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false }
+}
